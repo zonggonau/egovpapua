@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Images</title>
+</head>
+<body>
+    <h1>Image Debug Test</h1>
+    
+    <h2>External Image (Unsplash)</h2>
+    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" alt="External test" style="max-width: 300px;">
+    
+    <h2>Local Image</h2>
+    <img src="/uploads/1762005863264_s3d7cp.jpg" alt="Local test" style="max-width: 300px;">
+    
+    <h2>API Test</h2>
+    <div id="api-result"></div>
+    
+    <script>
+        // Test the API
+        fetch('/api/blog')
+            .then(response => response.json())
+            .then(data => {
+                const result = document.getElementById('api-result');
+                result.innerHTML = '<h3>Blog API Response:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                
+                // Test each image
+                data.forEach((blog, index) => {
+                    if (blog.coverImage) {
+                        const img = document.createElement('img');
+                        img.src = blog.coverImage;
+                        img.alt = blog.title;
+                        img.style.maxWidth = '200px';
+                        img.style.margin = '10px';
+                        img.style.border = '1px solid #ccc';
+                        
+                        const div = document.createElement('div');
+                        div.innerHTML = `<h4>${blog.title}</h4><p>Source: ${blog.coverImage}</p>`;
+                        div.appendChild(img);
+                        document.body.appendChild(div);
+                    }
+                });
+            })
+            .catch(error => {
+                document.getElementById('api-result').innerHTML = 'Error: ' + error.message;
+            });
+    </script>
+</body>
+</html>

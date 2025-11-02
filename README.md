@@ -1,36 +1,152 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# eGov Papua
 
-## Getting Started
+Website marketplace modern untuk jasa pembuatan website pemerintah di Papua. Dibangun dengan Next.js 16, PostgreSQL, dan Tailwind CSS, siap deploy ke Vercel.
 
-First, run the development server:
+## ✨ Fitur
 
+- 🎨 **Modern UI/UX** - Desain modern dengan glassmorphism dan gradient
+- 🌓 **Light/Dark Mode** - Toggle tema dengan penyimpanan preferensi
+- 📱 **Fully Responsive** - Optimal di semua ukuran layar
+- ⚡ **Performance** - Optimasi Next.js 16 & Tailwind CSS v4
+- 🗄️ **Database Ready** - Integrasi Prisma ORM dengan PostgreSQL
+- 📊 **Lead Management** - Form kontak dengan penyimpanan database
+- 🚀 **Vercel Ready** - Konfigurasi siap deploy
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS v4
+- **Database**: PostgreSQL (via Prisma)
+- **TypeScript**: Full type safety
+- **Hosting**: Vercel
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm/yarn/pnpm
+- PostgreSQL database (lokal atau cloud seperti Vercel Postgres)
+
+### Installation
+
+1. **Clone & Install**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd egovpapua
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Setup Database**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Buat file `.env.local` di root project:
+```bash
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Generate Prisma Client & Run Migration**
+```bash
+npm run prisma:generate
+npm run prisma:migrate -- --name init
+```
 
-## Learn More
+4. **Run Development Server**
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+├── app/
+│   ├── api/lead/          # API endpoint untuk lead
+│   ├── contact/           # Halaman kontak
+│   ├── pricing/           # Halaman paket harga
+│   ├── page.tsx           # Landing page
+│   ├── layout.tsx         # Root layout
+│   └── globals.css        # Global styles & theme
+├── components/
+│   ├── Navbar.tsx         # Navigation dengan theme toggle
+│   ├── Footer.tsx         # Footer
+│   ├── ThemeToggle.tsx    # Light/dark mode toggle
+│   ├── PricingCard.tsx    # Kartu paket harga
+│   └── LeadForm.tsx       # Form kontak
+├── lib/
+│   └── prisma.ts          # Prisma client singleton
+├── prisma/
+│   └── schema.prisma      # Database schema
+└── public/                # Static assets
+```
 
-## Deploy on Vercel
+## 🎨 Customization
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Warna & Branding
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Edit `app/globals.css` untuk mengubah color scheme:
+```css
+:root {
+  --primary: #0ea5e9;    /* Sky blue */
+  --accent: #06b6d4;     /* Cyan */
+  /* ... */
+}
+```
+
+### Paket Harga
+
+Edit `app/pricing/page.tsx` untuk mengubah paket dan harga.
+
+### Konten
+
+- Landing: `app/page.tsx`
+- Metadata: `app/layout.tsx`
+
+## 🗄️ Database Schema
+
+Model `Lead` untuk menyimpan inquiry:
+- `name`, `email`, `phone`, `organization`
+- `pkg` (STANDARD | PROFESSIONAL | CUSTOM)
+- `message`, `source`, `createdAt`
+
+## 📦 Scripts
+
+```bash
+npm run dev          # Development server
+npm run build        # Production build
+npm run start        # Production server
+npm run lint         # ESLint
+npm run prisma:generate  # Generate Prisma client
+npm run prisma:migrate   # Run database migrations
+```
+
+## 🚀 Deploy ke Vercel
+
+1. Push code ke GitHub
+2. Import project di [Vercel](https://vercel.com)
+3. Tambahkan environment variable `DATABASE_URL`
+4. Deploy otomatis!
+
+Vercel akan otomatis run `postinstall` script untuk generate Prisma client.
+
+## 📝 Environment Variables
+
+Buat `.env.local` untuk development:
+
+```bash
+DATABASE_URL="postgresql://..."
+```
+
+Untuk production, set di Vercel dashboard.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please open an issue atau pull request.
+
+## 📄 License
+
+MIT License - feel free to use untuk project komersial atau personal.
+
+---
+
+**eGov Papua** - Digitalisasi Pemerintahan Papua 🌏
