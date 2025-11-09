@@ -29,7 +29,48 @@ export default function BlogPage() {
   const fetchBlogs = async () => {
     try {
       const response = await fetch("/api/blog");
+      
+      if (!response.ok) {
+        // Try to get error details from response
+        const errorData = await response.json().catch(() => ({}));
+        console.error("=== API Error Response ===");
+        console.error("Status:", response.status);
+        console.error("Error Details:", errorData);
+        
+        if (errorData.error) {
+          console.error("Error:", errorData.error);
+        }
+        if (errorData.message) {
+          console.error("Message:", errorData.message);
+        }
+        if (errorData.errorType) {
+          console.error("Error Type:", errorData.errorType);
+        }
+        if (errorData.details) {
+          console.error("Additional Details:", errorData.details);
+        }
+        
+        throw new Error(`API Error: ${errorData.message || errorData.error || `HTTP ${response.status}`}`);
+      }
+      
       const data = await response.json();
+      
+      // Check if data is an array, if not handle the error case
+      if (!Array.isArray(data)) {
+        console.error("Expected array but received:", data);
+        // If it's an error object, log it
+        if (data.error) {
+          console.error("Server error:", data.error);
+          if (data.message) {
+            console.error("Error message:", data.message);
+          }
+        }
+        // Handle error response or unexpected data structure
+        setBlogs([]);
+        setFeaturedBlog(null);
+        setRegularBlogs([]);
+        return;
+      }
       
       const featured = data.find((blog: Blog) => blog.featured);
       const regular = data.filter((blog: Blog) => !blog.featured);
@@ -38,7 +79,13 @@ export default function BlogPage() {
       setFeaturedBlog(featured || null);
       setRegularBlogs(regular);
     } catch (error) {
-      console.error("Error fetching blogs:", error);
+      console.error("=== Error Fetching Blogs ===");
+      console.error("Error:", error);
+      console.error("Error message:", error instanceof Error ? error.message : String(error));
+      // Set empty state on error
+      setBlogs([]);
+      setFeaturedBlog(null);
+      setRegularBlogs([]);
     } finally {
       setLoading(false);
     }
@@ -103,7 +150,6 @@ export default function BlogPage() {
                         alt={featuredBlog.title}
                         className="w-full h-full object-cover"
                       />
-  +++++++ REPLACE
                     </div>
                   )}
                   <div className="p-8">
@@ -152,12 +198,11 @@ export default function BlogPage() {
                     <div key={blog.id} className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
                       {blog.coverImage && (
                         <div className="h-48 overflow-hidden">
-                      <img
-                        src={blog.coverImage ? `/api${blog.coverImage}` : ''}
-                        alt={blog.title}
-                        className="w-full h-full object-cover"
-                      />
-  +++++++ REPLACE
+                          <img
+                            src={blog.coverImage ? `/api${blog.coverImage}` : ''}
+                            alt={blog.title}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
                       )}
                       <div className="p-6">

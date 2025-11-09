@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Team from "@/components/Team";
 
 export default function Home() {
   return (
@@ -335,6 +336,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Team Section */}
+      <Team />
     </div>
   );
 }

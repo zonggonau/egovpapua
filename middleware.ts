@@ -7,7 +7,7 @@ export function middleware(req: NextRequest) {
                 req.cookies.get("__Secure-next-auth.session-token")?.value;
 
   // Route publik yang tidak perlu autentikasi
-  const publicRoutes = ["/", "/login", "/portfolio", "/blog", "/pricing", "/contact", "/upload"];
+  const publicRoutes = ["/", "/login", "/portfolio", "/blog", "/pricing", "/contact", "/upload","/template"];
   const isPublicRoute = publicRoutes.includes(pathname) || 
                          pathname.startsWith("/blog/") || 
                          pathname.startsWith("/api/") ||

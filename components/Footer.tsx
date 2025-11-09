@@ -15,9 +15,9 @@ export default function Footer() {
       <div className="glass dark:glass-dark">
         <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
           {/* Main footer content */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             {/* Brand column */}
-            <div className="md:col-span-2">
+            <div className="lg:col-span-2">
               <Link href="/" className="inline-block mb-4">
                 <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-cyan-500 to-sky-500 animate-gradient">
                   eGov Papua
@@ -96,20 +96,20 @@ export default function Footer() {
               <h4 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 mb-4">Hubungi Kami</h4>
               <ul className="space-y-2.5 text-sm text-zinc-600 dark:text-zinc-400">
                 <li className="flex items-start gap-2">
-                  <svg className="h-4 w-4 mt-0.5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="h-4 w-4 mt-0.5 text-sky-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  <span>info@egovpapua.id</span>
+                  <span className="break-words">info@egovpapua.id</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <svg className="h-4 w-4 mt-0.5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="h-4 w-4 mt-0.5 text-sky-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                   <span>Papua, Indonesia</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <svg className="h-4 w-4 mt-0.5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="h-4 w-4 mt-0.5 text-sky-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   <span>Sen-Jum: 09:00-17:00</span>
@@ -122,16 +122,16 @@ export default function Footer() {
           <div className="h-px w-full bg-gradient-to-r from-transparent via-zinc-300 dark:via-zinc-700 to-transparent mb-6" />
 
           {/* Bottom bar */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-500">
-            <p>
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-500">
+            <p className="text-center lg:text-left">
               © {new Date().getFullYear()} <span className="font-semibold text-zinc-700 dark:text-zinc-300">eGov Papua</span>. Semua hak dilindungi.
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center gap-4">
               <span className="text-zinc-400 dark:text-zinc-600">Built with</span>
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-1 rounded-lg glass dark:glass-dark text-zinc-700 dark:text-zinc-300 font-medium">Next.js</span>
-                <span className="px-2 py-1 rounded-lg glass dark:glass-dark text-zinc-700 dark:text-zinc-300 font-medium">PostgreSQL</span>
-                <span className="px-2 py-1 rounded-lg glass dark:glass-dark text-zinc-700 dark:text-zinc-300 font-medium">Vercel</span>
+              <div className="flex flex-wrap items-center gap-2 justify-center">
+                <span className="px-2 py-1 rounded-lg glass dark:glass-dark text-zinc-700 dark:text-zinc-300 font-medium text-xs">Next.js</span>
+                <span className="px-2 py-1 rounded-lg glass dark:glass-dark text-zinc-700 dark:text-zinc-300 font-medium text-xs">PostgreSQL</span>
+                <span className="px-2 py-1 rounded-lg glass dark:glass-dark text-zinc-700 dark:text-zinc-300 font-medium text-xs">Vercel</span>
               </div>
             </div>
           </div>
